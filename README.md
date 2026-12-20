@@ -88,43 +88,13 @@ clasp deploy -i <DEPLOYMENT_ID>      # update deployment tanpa ganti URL
 | Status order | Semua order masuk sebagai `MENUNGGU KONFIRMASI` — jangan diproses sebelum dikonfirmasi via WA / DP |
 | Header keamanan | CSP, anti-clickjacking, HSTS, nosniff |
 
-### Pasang Turnstile (sekali)
-1. Cloudflare dashboard → **Turnstile → Add widget**. Nama: `Wonderland`, Hostname: `wonderlandsamarinda.com`, Mode: *Managed* → **Create**.
-2. Salin **Site Key** dan **Secret Key**.
-3. Worker → **Settings → Variables and Secrets**:
-   - `TURNSTILE_SITE_KEY` = Site Key (Type: Text)
-   - `TURNSTILE_SECRET` = Secret Key (Type: Secret)
+### Pasang
+1. Apps Script website > Project Settings > Script properties > tambah `WMC_SPREADSHEET_ID` = `1__scg-sPzov4fvKxX8wE03-tkd3zge73HmDjaB4mZYA`
+2. Tempel `apps-script/Code.gs` yang baru, simpan.
+3. Jalankan `setup()` sekali. Semua sheet website (Pengaturan, Tiket, Wahana, Bundling, HariLibur, Pesanan, PesananDetail, DaftarHitam) **dibuat otomatis** di spreadsheet WMC dengan data awal, lalu `cekWMC()` berjalan otomatis: harus muncul "Integrasi WMC siap".
+4. Deploy > Manage deployments > Edit > New version.
+5. Tes: kirim order dari website, cek `LEADS`, `CUSTOMERS`, dan kolom lead_id/crm_id di sheet `Pesanan`.
 
-Ingin captcha untuk setiap order? Tambahkan variabel `TURNSTILE_MODE` = `always` di Worker.
+(`pindahkanKeWMC()` hanya diperlukan bila database lama berisi data yang ingin disalin; tidak perlu dijalankan.)
 
-### Daftar hitam (sheet `DaftarHitam`)
-| jenis | nilai | contoh |
-|---|---|---|
-| `nomor` | nomor WA | `081234567890` |
-| `nama` | nama persis (huruf besar/kecil diabaikan) | `Budi Spam` |
-| `ip` | alamat IP dari kolom `sumber` di sheet Pesanan | `103.10.20.30` |
-
-Cara tercepat: ubah status order di sheet `Pesanan` menjadi **SPAM** → nomor WA dan IP order itu otomatis masuk daftar hitam.
-Untuk membuka blokir, hapus barisnya dari `DaftarHitam`.
-
-### Atur batas (sheet `Pengaturan`)
-- `maks_order_per_nomor_per_hari` (bawaan 3)
-- `batas_order_per_menit` (bawaan 5) — lewat dari ini, captcha wajib untuk semua
-
-### Matikan website sementara (maintenance)
-- Worker → **Settings → Variables and Secrets** → tambah/ubah `MAINTENANCE` = `1` (Text) → Deploy. Semua pengunjung melihat halaman "sedang perbaikan", order ditolak.
-- Buka lagi: ubah `MAINTENANCE` = `0`.
-- Opsional: secret `PREVIEW_KEY` = kata sandi bebas → Anda tetap bisa melihat website lewat `https://wonderlandsamarinda.com/?preview=KATASANDI`.
-
-### Tutup pemesanan saja (website tetap tampil)
-- Spreadsheet → sheet `Pengaturan` → `pesanan_aktif` = `FALSE` (atau jalankan `tutupPesanan()` / `bukaPesanan()` di Apps Script).
-
-### Bersihkan order spam
-- Sheet `Pesanan`: ubah status menjadi `SPAM` (pelaku otomatis diblokir), lalu boleh dihapus barisnya (hapus juga baris dengan nomor booking yang sama di `PesananDetail`).
-- Kolom `sumber` mencatat IP pengirim untuk ditelusuri.
-
-### Catatan
-- Harga selalu dihitung ulang di Apps Script dari sheet; harga dari browser diabaikan.
-- Jangan simpan password atau kunci rahasia di `frontend/` (semua isinya publik). Kunci rahasia hanya di Cloudflare (Secret) dan Script Properties Apps Script.
-- Ganti kunci bila bocor: jalankan `generateOrderSecret()` lalu perbarui `GAS_SECRET` di Cloudflare.
-- Google Sheet cocok untuk volume pesanan kecil–menengah. Untuk pembayaran online & e-ticket QR skala besar, ikuti rencana fase 4 di dokumen perencanaan.
+Pengaturan (sheet `Pengaturan`): `wmc_sinkron` (TRUE/FALSE), `wmc_sumber`, `wmc_pic`, `wmc_jenis_pelanggan`.

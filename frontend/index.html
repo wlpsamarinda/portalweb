@@ -96,8 +96,38 @@
   .citem{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
   .wa-float{position:fixed;right:18px;bottom:86px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 
+  /* ===== NUANSA NATARU (otomatis hilang setelah 3 Jan 2027; lihat NATARU_END) ===== */
+  .no-nataru .nataru{display:none !important}
+  .lights{height:18px;background-color:var(--forest);background-repeat:repeat-x;background-size:120px 18px;
+    background-image:radial-gradient(circle at 14px 10px,#E5484D 0 4.5px,transparent 5px),radial-gradient(circle at 44px 10px,#F5C542 0 4.5px,transparent 5px),radial-gradient(circle at 74px 10px,#34C27E 0 4.5px,transparent 5px),radial-gradient(circle at 104px 10px,#59B8F2 0 4.5px,transparent 5px),linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35));
+    background-position:0 0,0 0,0 0,0 0,0 3px;background-size:120px 18px,120px 18px,120px 18px,120px 18px,100% 1px;
+    animation:twinkle 1.8s ease-in-out infinite alternate}
+  @keyframes twinkle{from{filter:brightness(.8)}to{filter:brightness(1.35)}}
+  .logo-hat{position:relative;display:inline-flex}
+  .logo-hat svg{position:absolute;top:-9px;right:-10px;width:30px;height:26px;transform:rotate(14deg);pointer-events:none}
+  #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:15}
+  #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 4px rgba(255,255,255,.9);animation:fall linear infinite}
+  @keyframes fall{to{transform:translate3d(var(--dx,20px),108vh,0)}}
+  .nataru-box{position:relative;border-radius:28px;padding:34px 32px 30px;color:#fff;overflow:hidden;
+    background:linear-gradient(135deg,#8E1B2A,#B3202F 55%,#9A1C2B);display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+  .nataru-box:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(45deg,#fff 0 10px,#C8283A 10px 20px)}
+  .nataru-box h2{margin:6px 0 8px;font-size:30px;line-height:1.15;font-weight:800;color:#fff}
+  .nataru-box p{margin:0;line-height:1.6;color:#FBE3E5}
+  .np{flex:1 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .np-card{background:#FFF9EC;color:var(--ink);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+  .np-card small{font-size:12px;font-weight:800;color:#8E1B2A;letter-spacing:.04em}
+  .np-card b{font-size:15px;color:var(--forest)}
+  .np-big{font-size:34px;font-weight:800;color:#0F5FA8;line-height:1.1}
+  .np-hot{border-color:var(--sun);box-shadow:0 0 0 4px rgba(245,197,66,.35)}
+  .np-row{display:flex;gap:16px;flex-wrap:wrap}
+  .np-row div{display:flex;flex-direction:column;font-size:13px;color:var(--muted)}
+  .np-row strong{font-size:22px;color:var(--forest)}
+  .nataru-ribbon{display:inline-block;background:var(--sun);color:#7A1523;font-weight:800;font-size:12px;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
+  @media (prefers-reduced-motion:reduce){.lights{animation:none}#snow{display:none}}
+
   @media (max-width:760px){
     .pad{padding-left:16px;padding-right:16px}
+    .nataru-box{padding:30px 20px 24px}.nataru-box h2{font-size:24px}
     .menu,.hide-m{display:none !important}
     .bottom-nav{display:flex}
     .hero{padding:28px;min-height:420px}
@@ -111,13 +141,16 @@
 </head>
 <body>
 
+<div class="lights nataru" aria-hidden="true"></div>
+<div id="snow" class="nataru" aria-hidden="true"></div>
+
 <div class="util pad">
   <span>Buka setiap hari 08.30 – 17.30 WITA</span>
   <span class="hide-m"><a href="https://wa.me/6282254335976">Cek Pesanan</a><a href="#faq">Bantuan</a></span>
 </div>
 
 <header class="pad">
-  <a href="#" class="logo"><img src="img/logo.png" alt="Wonderland Samarinda" width="52" height="52" style="width:52px;height:52px;object-fit:contain"><span><b>Wonderland</b><small>SAMARINDA</small></span></a>
+  <a href="#" class="logo"><span class="logo-hat"><img src="img/logo.png" alt="Wonderland Samarinda" width="52" height="52" style="width:52px;height:52px;object-fit:contain"><svg class="nataru" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 28C6 10 16 2 30 4c-2 6 0 14 6 20z" fill="#D7263D"/><path d="M2 26c8-3 24-3 34 0l-1 6C26 29 12 29 3 32z" fill="#fff"/><circle cx="31" cy="5" r="4.2" fill="#fff"/></svg></span><span><b>Wonderland</b><small>SAMARINDA</small></span></a>
   <nav class="menu" aria-label="Menu utama">
     <a href="#tiket">Tiket</a><a href="#wahana">Wahana</a><a href="#bundling">Promo</a><a href="#rombongan">Rombongan</a><a href="#lokasi">Lokasi</a><a href="#faq">FAQ</a>
   </nav>
@@ -138,7 +171,7 @@
       </div>
       <div class="hero-shade"></div>
       <div class="hero-in">
-        <span class="chip" style="align-self:flex-start;background:var(--sun);color:var(--forest);font-size:13px;padding:6px 12px">Wisata tematik di tengah kebun sawit</span>
+        <span style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:var(--sun);color:var(--forest);font-size:13px;padding:6px 12px">Wisata tematik di tengah kebun sawit</span><span class="chip nataru" style="background:#D7263D;color:#fff;font-size:13px;padding:6px 12px">🎄 Liburan Nataru 2026–2027</span></span>
         <h1>Where A Wonderful Life Begins.</h1>
         <p>Dino Forest, kolam renang, Kampung Salju, Kampung Sakura, dan wahana seru seperti Rainbow Slide, Bombom Car, dan Monorail.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -151,7 +184,7 @@
     <div class="booker">
       <div>
         <h2 style="margin:0;font-size:22px;font-weight:800;color:var(--forest)">Pesan Tiket Masuk</h2>
-        <p style="margin:4px 0 0;font-size:14px;color:var(--muted)">Harga otomatis menyesuaikan weekday / weekend.</p>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--muted)">Harga otomatis menyesuaikan weekday / weekend / hari libur.</p>
       </div>
       <label>Tanggal kunjungan <input type="date" id="date"></label>
       <div style="display:flex;flex-direction:column;gap:8px">
@@ -172,6 +205,23 @@
       </div>
       <button class="btn btn-sun" style="min-height:52px;font-size:16px" onclick="addQuick()">Tambah ke Keranjang</button>
       <p style="margin:0;font-size:12px;color:var(--muted)">Anak dengan tinggi di atas 80 cm berlaku harga normal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NATARU -->
+<section id="nataru" class="pad nataru" style="padding-top:24px">
+  <div class="wrap nataru-box">
+    <div style="flex:1 1 300px;min-width:0">
+      <span class="nataru-ribbon">LIBURAN NATARU</span>
+      <h2>Liburan Nataru makin seru di Wonderland Samarinda</h2>
+      <p>Tiket Reguler cukup Rp30.000 di semua hari selama libur Natal &amp; Tahun Baru. Buka setiap hari 08.30 – 17.30 WITA.</p>
+    </div>
+    <div class="np">
+      <div class="np-card"><small>1 – 18 DESEMBER 2026</small><b>Tiket Reguler</b>
+        <div class="np-row"><div>Weekday<strong>Rp25.000</strong></div><div>Weekend<strong>Rp30.000</strong></div></div></div>
+      <div class="np-card np-hot"><small>19 DESEMBER 2026 – 3 JANUARI 2027</small><b>Tiket Reguler · semua hari</b>
+        <span class="np-big">Rp30.000</span></div>
     </div>
   </div>
 </section>
@@ -342,25 +392,26 @@ const WA_NUMBER = "6282254335976";
 /* API lewat gerbang Cloudflare (src/worker.js). URL Apps Script tidak lagi ditaruh di sini. */
 const API_BASE = "/api";
 let TICKETS = [
-  { id:"REGULER", name:"Tiket Reguler", weekday:25000, weekend:30000, badge:"", photo:"Kolam Renang", bg:"var(--ocean)",
+  { id:"REGULER", name:"Tiket Reguler", weekday:25000, weekend:30000, holiday:30000, badge:"", photo:"Kolam Renang", bg:"var(--ocean)",
     includes:["Kolam Renang","Dino Forest","Kampung Sakura & Kampung Salju","Puluhan spot foto instagramable"] },
   { id:"TERUSAN", name:"Tiket Terusan", weekday:75000, weekend:75000, badge:"Favorit keluarga", photo:"Rainbow Slide", bg:"var(--tropical)",
     includes:["Semua fasilitas Tiket Reguler","Kereta Monorail","Bombom Car","Rainbow Slide"] },
   { id:"TERUSAN_PLUS", name:"Tiket Terusan Plus", weekday:100000, weekend:100000, badge:"Paling puas", photo:"Trampolin Jumbo", bg:"var(--deep)",
-    includes:["Semua fasilitas Tiket Reguler","Monorail, Bombom Car, Rainbow Slide","Tamiya Gravity & Playground","Trampolin Jumbo"] }
+    includes:["Semua fasilitas Tiket Reguler","Sepuasnya di semua wahana","Monorail, Bombom Car, Rainbow Slide","Tamiya Gravity, Playground","Trampolin Jumbo, Kereta Mini"] }
 ];
 let RIDES = [
   { id:"monorail", name:"Kereta Monorail", price:25000 }, { id:"bombom", name:"Bombom Car", price:25000 },
   { id:"rainbow", name:"Rainbow Slide", price:25000 }, { id:"tamiya", name:"Tamiya Gravity", price:25000 },
   { id:"playground", name:"Playground", price:20000 }, { id:"trampolin", name:"Trampolin Jumbo", price:15000 },
-  { id:"keretamini", name:"Kereta Mini", price:10000 }
+  { id:"keretamini", name:"Kereta Mini", price:10000 }, { id:"bumpergo", name:"Bumpergo", price:30000 }
 ];
 let BUNDLES = [
   { id:"b1", name:"Rainbow Slide + Tamiya Gravity", price:40000, normal:50000 },
   { id:"b2", name:"Rainbow Slide + Bombom Car", price:40000, normal:50000 },
   { id:"b3", name:"Monorail + Bombom Car + Trampolin Jumbo", price:50000, normal:65000 },
   { id:"b4", name:"Tamiya Gravity + Monorail + Rainbow Slide", price:60000, normal:75000 },
-  { id:"b5", name:"Playground + Monorail + Bombom Car", price:60000, normal:70000 }
+  { id:"b5", name:"Playground + Monorail + Bombom Car", price:60000, normal:70000 },
+  { id:"b6", name:"Rainbow Slide + Tamiya Gravity + Kereta Mini", price:60000, normal:60000 }
 ];
 const BGS = ["var(--tropical)","var(--ocean)","var(--deep)"];
 /* Foto bawaan (dipakai bila kolom url_foto di spreadsheet kosong) */
@@ -373,6 +424,22 @@ const IMG = {
 TICKETS.forEach(t => t.image = t.image || IMG[t.id] || "");
 RIDES.forEach(r => r.image = r.image || IMG[r.id] || "");
 
+/* ===== NUANSA NATARU: aktif sampai tanggal ini, lalu hilang otomatis. Tambahkan ?nataru=1 di URL untuk memaksa tampil. ===== */
+const NATARU_END = "2027-01-03";
+(function(){
+  const d = new Date(), iso = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const force = /[?&]nataru=1/.test(location.search);
+  if (iso > NATARU_END && !force) { document.documentElement.classList.add("no-nataru"); return; }
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const box = document.getElementById("snow"); if (!box) return;
+  const n = window.innerWidth < 760 ? 18 : 34;
+  for (let i=0;i<n;i++){
+    const f = document.createElement("i"), sz = 3 + Math.random()*5;
+    f.style.cssText = "left:"+(Math.random()*100)+"%;width:"+sz+"px;height:"+sz+"px;animation-duration:"+(9+Math.random()*10)+"s;animation-delay:-"+(Math.random()*16)+"s;--dx:"+(Math.round(Math.random()*80-40))+"px;opacity:"+(.5+Math.random()*.4);
+    box.appendChild(f);
+  }
+})();
+
 /* ===== STATE ===== */
 const rp = n => "Rp" + n.toLocaleString("id-ID");
 const pad2 = n => String(n).padStart(2,"0");
@@ -384,7 +451,9 @@ const save = () => { try { localStorage.setItem("wl-cart", JSON.stringify(state.
 const isWeekend = iso => { const [y,m,d] = iso.split("-").map(Number); const w = new Date(y,m-1,d).getDay(); return w===0||w===6; };
 const MONTHS = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 const dateLabel = iso => { const [y,m,d] = iso.split("-").map(Number); return d+" "+MONTHS[m-1]+" "+y; };
-let HOLIDAYS = [];
+// Cadangan bila katalog server tidak terbaca; yang utama tetap sheet HariLibur di database.
+// Libur Natal & Tahun Baru 19 Des 2026 - 3 Jan 2027 (Tiket Reguler Rp30.000)
+let HOLIDAYS = (()=>{ const a=[]; for(let d=new Date(Date.UTC(2026,11,19)); d<=new Date(Date.UTC(2027,0,3)); d.setUTCDate(d.getUTCDate()+1)) a.push(d.toISOString().slice(0,10)); return a; })();
 const priceOf = t => HOLIDAYS.includes(state.date) ? (t.holiday || t.weekend) : isWeekend(state.date) ? t.weekend : t.weekday;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -420,7 +489,7 @@ function renderTickets() {
 function renderRides() {
   document.getElementById("rides").innerHTML = RIDES.map((r,i) => `
     <article class="card" style="border-radius:20px">
-      <div class="cover" style="height:130px;background-color:${BGS[i%3]};${r.image?`background-image:url('${esc(r.image)}')`:""}">${r.image?"":"[FOTO: "+esc(r.name)+"]"}</div>
+      <div class="cover" style="height:130px;background-color:${BGS[i%3]};${r.image?`background-image:url('${esc(r.image)}')`:""}">${r.image?"":`<span style="font-size:20px;font-weight:800;padding:0 12px;text-align:center">${esc(r.name)}</span>`}</div>
       <div style="padding:16px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between"><span class="chip" style="background:#E0F0FA;color:var(--ocean)">Wahana</span>${r.status && r.status!=="Buka" ? `<span style="font-size:12px;font-weight:700;color:#B42318">● ${esc(r.status)}</span>` : `<span style="font-size:12px;font-weight:700;color:var(--tropical)">● Buka</span>`}</div>
         <h3 style="margin:0;font-size:18px;font-weight:800;color:var(--forest)">${esc(r.name)}</h3>
@@ -434,9 +503,9 @@ function renderRides() {
 function renderBundles() {
   document.getElementById("bundles").innerHTML = BUNDLES.map(b => `
     <article style="background:#fff;color:var(--ink);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;justify-content:space-between"><span class="chip" style="background:#FCF1D2;color:#8A6A0B">Bundling</span><span class="chip" style="background:var(--tropical);color:#fff">Hemat ${Math.round((1-b.price/b.normal)*100)}%</span></div>
+      <div style="display:flex;justify-content:space-between"><span class="chip" style="background:#FCF1D2;color:#8A6A0B">Bundling</span>${b.normal>b.price?`<span class="chip" style="background:var(--tropical);color:#fff">Hemat ${Math.round((1-b.price/b.normal)*100)}%</span>`:""}</div>
       <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--forest);line-height:1.35">${esc(b.name)}</h3>
-      <div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:22px;font-weight:800;color:var(--forest)">${rp(b.price)}</span><s style="font-size:14px;color:#6B7A71">${rp(b.normal)}</s></div>
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:22px;font-weight:800;color:var(--forest)">${rp(b.price)}</span>${b.normal>b.price?`<s style="font-size:14px;color:#6B7A71">${rp(b.normal)}</s>`:""}</div>
       <button class="btn btn-sun" style="min-height:44px;font-size:14px" onclick="addItem('B-${b.id}','Bundling: ${esc(b.name)}',${b.price})">Tambah ke Keranjang</button>
     </article>`).join("");
 }
